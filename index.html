@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panda ❤️ Her Cow</title>
+
+<style>
+/* FULL MOBILE-FRIENDLY STYLING */
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: linear-gradient(to bottom, #ffafbd, #ffc3a0);
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+  text-align: center;
+  color: white;
+}
+
+.container {
+  position: relative;
+  top: 10vh;
+  padding: 0 10px;
+}
+
+h1 {
+  font-size: 3em;
+  margin-bottom: 0.2em;
+}
+
+p {
+  font-size: 1.3em;
+  margin-bottom: 1em;
+}
+
+button {
+  padding: 15px 30px;
+  font-size: 1.2em;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  margin: 10px;
+  transition: all 0.3s ease;
+}
+
+#yesBtn {
+  background-color: white;
+  color: #ff4b5c;
+}
+
+#noBtn {
+  background-color: #ff4b5c;
+  color: white;
+  position: absolute;
+}
+
+/* FLOATING HEARTS & SPARKLES */
+.heart, .sparkle {
+  position: absolute;
+  animation: float 5s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh) scale(0.5); opacity: 1; }
+  50% { transform: translateY(50vh) scale(1); opacity: 0.8; }
+  100% { transform: translateY(-10vh) scale(0.5); opacity: 0; }
+}
+
+/* LOVE STORY SECTIONS */
+.story {
+  display: none;
+  margin-top: 50px;
+  font-size: 1.2em;
+  animation: fadein 1s ease-in-out forwards;
+}
+
+@keyframes fadein {
+  from {opacity:0;}
+  to {opacity:1;}
+}
+
+/* GIFT SURPRISE IMAGE */
+#gift {
+  display: none;
+  width: 200px;
+  margin-top: 20px;
+  cursor: pointer;
+  animation: bounce 1s infinite alternate;
+}
+
+@keyframes bounce {
+  0% {transform: translateY(0);}
+  100% {transform: translateY(-15px);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND MUSIC -->
+<audio autoplay loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+  <h1>🐼 Panda ❤️ Her Cow 🐄</h1>
+  <p>From the moment we met, my heart knew… 💕</p>
+  <p>Will you be my Valentine? 💍</p>
+
+  <button id="yesBtn" onclick="startStory()">YES 💖</button>
+  <button id="noBtn" onmouseover="moveNo()">NO 😜</button>
+
+  <div id="story1" class="story">First sight… I knew you were special 😍</div>
+  <div id="story2" class="story">We laughed, we talked, we shared dreams… 💕</div>
+  <div id="story3" class="story">Panda & Her Cow… destined to be together 🐼🐄</div>
+  <div id="story4" class="story">Forever love begins now 💍❤️</div>
+  <img id="gift" src="https://i.ibb.co/2P1kx0h/cute-gift.png" alt="Surprise Gift" onclick="finalSurprise()">
+</div>
+
+<script>
+// YES BUTTON: START LOVE STORY
+function startStory() {
+  var stories = ["story1", "story2", "story3", "story4"];
+  var delay = 0;
+
+  stories.forEach(function(id, i){
+    setTimeout(function(){
+      document.getElementById(id).style.display = "block";
+      createHeartsAndSparkles(5);
+      if(i === stories.length-1){
+        setTimeout(showGift, 1500);
+      }
+    }, delay);
+    delay += 2000;
+  });
+}
+
+// SHOW GIFT SURPRISE
+function showGift(){
+  document.getElementById("gift").style.display = "inline";
+}
+
+// CLICK GIFT FINAL MESSAGE
+function finalSurprise(){
+  alert("🎉💖 SURPRISE! Panda & Her Cow are now forever together! \nEnjoy our lifetime of love, cuddles, and happiness 🐼🐄❤️💍");
+}
+
+// NO BUTTON RUNAWAY
+function moveNo() {
+  var button = document.getElementById("noBtn");
+  button.style.top = Math.random() * (window.innerHeight - 50) + "px";
+  button.style.left = Math.random() * (window.innerWidth - 100) + "px";
+}
+
+// FLOATING HEARTS AND SPARKLES
+function createHeartsAndSparkles(number){
+  for(let i=0; i<number; i++){
+    var heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.fontSize = (Math.random() * 25 + 20) + "px";
+    document.body.appendChild(heart);
+
+    var sparkle = document.createElement("div");
+    sparkle.className = "sparkle";
+    sparkle.innerHTML = "✨";
+    sparkle.style.left = Math.random() * window.innerWidth + "px";
+    sparkle.style.fontSize = (Math.random() * 20 + 15) + "px";
+    document.body.appendChild(sparkle);
+
+    setTimeout(function(){ heart.remove(); sparkle.remove(); }, 5000);
+  }
+}
+
+// MOBILE OPTIMIZATION
+window.addEventListener("resize", function() {
+  document.getElementById("noBtn").style.left = Math.random() * (window.innerWidth - 100) + "px";
+  document.getElementById("noBtn").style.top = Math.random() * (window.innerHeight - 50) + "px";
+});
+</script>
+
+</body>
+</html>
